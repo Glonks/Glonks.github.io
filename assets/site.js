@@ -1,4 +1,4 @@
-// Shared by every page: theme switch, nav line on scroll, address-bar hash, reveal-on-scroll, clips that play on screen.
+// Home page behaviour: theme switch, nav line on scroll, address-bar hash, reveal-on-scroll, clips that play on screen.
 {
   // Light/dark switch: remembers the visitor's choice; until then, follows the system.
   const root = document.documentElement, button = document.getElementById('theme');

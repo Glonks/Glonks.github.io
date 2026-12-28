@@ -8,7 +8,7 @@
   --display:"Cormorant","Cormorant Garamond",Georgia,serif;
   --text:Inter,system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --wrap:1180px; --gutter:clamp(24px,4vw,56px); --side:200px;
+  --wrap:1180px; --gutter:clamp(24px,4vw,56px); --side:200px; --page-pad:max(5vw,20px);
   --nav:64px; /* nav bar height, not counting its 1px bottom line */
 }
 :root[data-theme=light]{color-scheme:light}
@@ -22,14 +22,11 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 img,video{display:block;max-width:100%}
 ::selection{background:var(--ink);color:var(--paper)}
 
-.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(5vw,20px)}
-.label{font:400 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--page-pad)}
+.label{font:400 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
 
-/* Shared: dash-bulleted lists (projects) and underlined mono links (projects, publication) */
-.points{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
-.points li{padding-left:22px;position:relative}
-.points li::before{content:"";position:absolute;left:0;top:.8em;width:12px;border-top:1px solid var(--ink)}
-.more{font:400 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+/* Shared: underlined mono links (projects, publication) */
+.more{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .more a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
 .more .soon{color:var(--muted);padding-bottom:4px}
 
@@ -43,7 +40,7 @@ img,video{display:block;max-width:100%}
 .nav ul{display:flex;gap:clamp(14px,2.6vw,32px);list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{text-decoration:none;font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 .nav ul a:hover{color:var(--ink)}
-@media (max-width:640px){.nav ul li:not(:nth-child(2)){display:none}}
+@media (max-width:640px){.nav ul li:not(.keep){display:none}}
 
 /* theme switch */
 .theme{display:grid;place-items:center;width:36px;height:36px;margin-left:-8px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:color .2s}
@@ -57,24 +54,20 @@ img,video{display:block;max-width:100%}
 :root[data-theme=dark] :is(.brand,.foot) img{filter:invert(1);mix-blend-mode:screen}
 
 /* hero: the knot centred, name and role quietly beneath */
-.hero{min-height:calc(100svh - var(--nav));display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:clamp(12px,3vh,32px);padding:clamp(16px,4vh,48px) max(5vw,20px) clamp(40px,8vh,80px)}
+.hero{min-height:calc(100svh - var(--nav));display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:clamp(12px,3vh,32px);padding:clamp(16px,4vh,48px) var(--page-pad) clamp(40px,8vh,80px)}
 .knot-box{position:relative;width:min(62vh,560px,88vw);aspect-ratio:1}
 #knot{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
 .intro{display:grid;justify-items:center;gap:12px;text-align:center}
 .intro h1{font:400 30px/1 var(--display);letter-spacing:.01em;margin:0}
-.intro .label{margin:0}
 @media (max-width:700px){.hero{grid-template-rows:auto auto;align-content:center;gap:28px}}
 
 /* sections */
 section{padding-block:clamp(64px,10vw,128px);border-top:1px solid var(--rule)}
-.sec-head{display:grid;grid-template-columns:minmax(0,var(--side)) minmax(0,1fr);gap:16px var(--gutter);align-items:baseline;margin-bottom:clamp(32px,5vw,56px)}
-h2.label{margin:1em 0}
-.pub h2.label{margin:0}
-@media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:10px}}
+.sec-head{margin-bottom:clamp(32px,5vw,56px)}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,var(--side)) minmax(0,1.5fr) minmax(0,1fr);gap:24px var(--gutter)}
-.about .bio{font:300 clamp(22px,2.3vw,28px)/1.45 var(--display);margin:0}
+.about .bio{font:300 clamp(22px,2.3vw,28px)/1.45 var(--display)}
 .about .bio p{margin:0 0 .8em}
 .facts{display:grid;gap:28px;align-content:start}
 .facts h3{margin:0 0 10px}
@@ -96,9 +89,10 @@ h2.label{margin:1em 0}
 .result.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .result.many b{font-size:clamp(32px,3.4vw,44px);display:block}
 .result.many span{display:block;margin-top:6px;font-size:13px}
-.project .points{margin-top:22px}
-.project .more{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
-.media{display:grid;gap:14px}
+.points{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px}
+.points li{padding-left:22px;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.8em;width:12px;border-top:1px solid var(--ink)}
+.project .more{margin-top:22px}
 .media figure{margin:0}
 .media img,.media video{width:100%;height:auto;border:1px solid var(--rule);border-radius:2px;background:var(--panel)}
 .media figcaption{font-size:13px;color:var(--muted);margin-top:8px}

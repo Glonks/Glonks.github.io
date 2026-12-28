@@ -130,12 +130,11 @@
     // Every theme change (switch or system) lands on <html data-theme>; redraw in the new ink.
     new MutationObserver(() => requestAnimationFrame(() => { readInk(); update(); }))
       .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(canvas);
+    new ResizeObserver(() => { resize(); if (!running) draw(4000); }).observe(canvas);
     resize();
     readInk();
     update();
   };
 
-  // #knot on the home page; any canvas.knot as well (used by mockups).
-  document.querySelectorAll('#knot, canvas.knot').forEach(setup);
+  setup(document.getElementById('knot'));
 })();
